@@ -30,6 +30,7 @@
     font-size: 18px;
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
+    text-align: center;
   }
 
   .logo {
@@ -78,7 +79,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
     max-width: 860px;
     margin: 0 auto;
     padding: 6rem 2rem 5rem;
@@ -114,9 +115,10 @@
   /* HOW IT WORKS */
   .steps { margin-top: 2rem; }
   .step {
-    display: grid;
-    grid-template-columns: 90px 1fr;
-    gap: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
     padding: 2rem 0;
     border-top: 1px solid var(--rule);
   }
@@ -161,7 +163,6 @@
     margin: 0 auto;
     padding: 4rem 2rem 5rem;
     border-top: 1px solid var(--rule);
-    text-align: left;
   }
   footer .logo { font-size: 1.15rem; }
   footer .tagline {
@@ -184,7 +185,6 @@
     body { font-size: 16.5px; }
     .section, footer { padding: 4rem 1.4rem; }
     .hero { padding: 4.5rem 1.4rem 3.5rem; min-height: 80vh; }
-    .step { grid-template-columns: 56px 1fr; gap: 1rem; }
   }
 </style>
 </head>
