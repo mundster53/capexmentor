@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CapExMentor — The knowledge wasn't taught. It was earned.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-alt: #0f0f0f;
+    --ink: #ededea;
+    --ink-dim: #a8a8a3;
+    --ink-faint: #6f6f6a;
+    --gold: #c8a84b;
+    --rule: #262622;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size: 18px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .logo {
+    font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .logo .capex { color: var(--ink); }
+  .logo .mentor { color: var(--gold); }
+
+  .label {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-size: 0.78rem;
+    margin-bottom: 1.4rem;
+    display: block;
+  }
+
+  h1, h2 {
+    font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-weight: 600;
+    line-height: 1.22;
+    margin: 0 0 1.4rem 0;
+    letter-spacing: 0.01em;
+  }
+
+  .section {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .section:first-of-type { border-top: none; }
+
+  p { color: var(--ink-dim); margin: 0 0 1.1rem 0; }
+  p:last-child { margin-bottom: 0; }
+
+  /* HERO */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 6rem 2rem 5rem;
+    border-top: none;
+  }
+  .hero .logo { font-size: clamp(1.6rem, 4vw, 2.3rem); }
+  .hero .tagline {
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    color: var(--ink-faint);
+    margin-top: 0.9rem;
+    font-size: 1.05rem;
+  }
+  .hero h1 {
+    margin-top: 3rem;
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    color: var(--ink);
+    max-width: 15ch;
+  }
+  .hero .subhead {
+    font-size: 1.2rem;
+    max-width: 52ch;
+    color: var(--ink-dim);
+    margin-top: 1rem;
+  }
+  .rule-gold {
+    width: 64px;
+    height: 2px;
+    background: var(--gold);
+    margin: 2.4rem 0 0 0;
+  }
+
+  /* HOW IT WORKS */
+  .steps { margin-top: 2rem; }
+  .step {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .step:first-child { border-top: 1px solid var(--rule); }
+  .step-num {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+  .step-body h3 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--ink);
+    margin: 0 0 0.6rem 0;
+    letter-spacing: 0.01em;
+  }
+  .step-body p { margin: 0; }
+
+  /* CONTACT */
+  .contact h1 { max-width: 20ch; }
+  .mailto {
+    display: inline-block;
+    margin-top: 2.2rem;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    color: var(--bg);
+    background: var(--gold);
+    padding: 0.95rem 2rem;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    font-size: 1rem;
+    transition: opacity 0.15s ease;
+  }
+  .mailto:hover { opacity: 0.85; }
+
+  /* FOOTER */
+  footer {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 4rem 2rem 5rem;
+    border-top: 1px solid var(--rule);
+    text-align: left;
+  }
+  footer .logo { font-size: 1.15rem; }
+  footer .tagline {
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    color: var(--ink-faint);
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+  }
+  footer .url {
+    margin-top: 1.6rem;
+    font-family: 'Oswald', sans-serif;
+    color: var(--ink-faint);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 640px) {
+    body { font-size: 16.5px; }
+    .section, footer { padding: 4rem 1.4rem; }
+    .hero { padding: 4.5rem 1.4rem 3.5rem; min-height: 80vh; }
+    .step { grid-template-columns: 56px 1fr; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="logo"><span class="capex">CAPEX</span><span class="mentor">MENTOR</span></div>
+  <div class="tagline">The knowledge wasn't taught. It was earned.</div>
+  <h1>Your best project managers will retire. What they know will leave with them.</h1>
+  <div class="rule-gold"></div>
+  <p class="subhead">CapExMentor captures that knowledge before it walks out the door — and makes it available to the engineers who need it most.</p>
+</section>
+
+<section class="section">
+  <span class="label">The Problem</span>
+  <h2>Decades of judgment. No system to preserve it.</h2>
+  <p>Your most experienced capital project managers carry knowledge that cannot be found in any manual, any training program, or any engineering curriculum. They know which vendors cut corners. They know which assumptions kill schedules. They know how to read a contractor before the first bolt is turned.</p>
+  <p>That knowledge took thirty years to build. When they retire, it disappears in a day. HR-led exit interviews don't capture it. Lunch-and-learns don't capture it. Nobody captures it — because until now, there was no system built to do it.</p>
+</section>
+
+<section class="section">
+  <span class="label">The Solution</span>
+  <h2>A structured engagement. A permanent record. A platform that delivers it when it matters.</h2>
+  <p>CapExMentor works directly with your retiring project managers in a structured knowledge capture engagement. Not a survey. Not a debrief. A deep, methodical process that draws out the judgment, the patterns, and the hard-won lessons that define how they think.</p>
+  <p>That knowledge is preserved and made available to your engineering team through an AI-driven platform — searchable, contextual, and specific to your facilities and your history. Your company retains full access to what your people knew. It doesn't leave when they do.</p>
+</section>
+
+<section class="section">
+  <span class="label">How It Works</span>
+  <h2>Three steps. No ambiguity.</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <h3>Engagement</h3>
+        <p>A structured series of sessions with your retiring project manager. Conducted on-site. Focused on the decisions, the judgment calls, and the lessons that only come from doing the work.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <h3>Capture</h3>
+        <p>Everything is documented, organized, and preserved — not as a generic knowledge base, but as a record specific to your projects, your facilities, and your people.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <h3>Platform</h3>
+        <p>Your engineering team accesses the captured knowledge through the CapExMentor platform. The right answer, in context, when they need it — not a search through filing cabinets or a call to someone who already left.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <span class="label">The Other Side of This</span>
+  <h2>Your retiring project managers deserve more than a cake and a handshake.</h2>
+  <p>The men and women who carried your capital program for thirty years built something real. They made decisions under pressure that protected your budget, your schedule, and your people. Most of them will never be fully recognized for it.</p>
+  <p>CapExMentor gives them something most retiring project managers never get: the fulfillment of knowing that what they built — the knowledge, the judgment, the hard lessons — didn't die with their career. It lives on. It helps the next generation avoid the mistakes they made so others wouldn't have to. That matters to them. More than most people realize.</p>
+</section>
+
+<section class="section">
+  <span class="label">Who Built This</span>
+  <h2>This wasn't built in a boardroom.</h2>
+  <p>Bret Mundt has spent 37 years in industrial capital projects — as a contractor, a consulting engineering construction manager, and a direct manufacturing employee. He has worked across 140+ facilities in food processing, chemical, agricultural, petroleum, and consumer goods manufacturing.</p>
+  <p>He has sat in the seat your project managers sit in. He knows what they know, how they think, and what gets lost when they leave. CapExMentor exists because he watched it happen too many times.</p>
+</section>
+
+<section class="section contact">
+  <h2>When your best project manager retires — what is your plan?</h2>
+  <p>If you don't have an answer to that question, reach out. This is a direct line — no intake form, no sales team, no follow-up sequence.</p>
+  <a class="mailto" href="mailto:BretJMundt@gmail.com">Contact Bret directly: BretJMundt@gmail.com</a>
+</section>
+
+<footer>
+  <div class="logo"><span class="capex">CAPEX</span><span class="mentor">MENTOR</span></div>
+  <div class="tagline">The knowledge wasn't taught. It was earned.</div>
+  <div class="url">CapExMentor.com</div>
+</footer>
+
+</body>
+</html>
