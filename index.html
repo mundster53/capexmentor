@@ -79,6 +79,7 @@
 
   /* HERO */
   .hero {
+    position: relative;
     min-height: 92vh;
     display: flex;
     flex-direction: column;
@@ -111,6 +112,30 @@
     height: 2px;
     background: var(--gold);
     margin: 2.4rem 0 0 0;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 2.2rem;
+    transform: translateX(-50%);
+    color: var(--gold);
+    opacity: 0.65;
+    line-height: 1;
+    animation: scroll-bounce 2.4s ease-in-out infinite;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .scroll-cue svg { display: block; }
+  .scroll-cue.is-hidden { opacity: 0; }
+
+  @keyframes scroll-bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-cue { animation: none; }
   }
 
   /* HOW IT WORKS */
@@ -198,6 +223,11 @@
   <h1>Your best project managers will retire. What they know will leave with them.</h1>
   <div class="rule-gold"></div>
   <p class="subhead">CapExMentor captures that knowledge before it walks out the door — and makes it available to the engineers who need it most.</p>
+  <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </div>
 </section>
 
 <section class="section">
@@ -269,6 +299,20 @@
 </footer>
 
 </div>
+
+<script>
+  (function () {
+    var cue = document.getElementById('scrollCue');
+    if (!cue) return;
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 40) {
+        cue.classList.add('is-hidden');
+      } else {
+        cue.classList.remove('is-hidden');
+      }
+    }, { passive: true });
+  })();
+</script>
 
 </body>
 </html>
