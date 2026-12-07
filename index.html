@@ -1,322 +1,221 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CapExMentor — The knowledge wasn't taught. It was earned.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CapExMentor | Your new engineers can work like seasoned ones</title>
+<meta name="description" content="CapExMentor puts the knowledge and experience of seasoned project managers and engineers, and your company's own project lessons, in front of every engineer and project manager on every capital project.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CapExMentor">
+<meta property="og:url" content="https://capexmentor.com/">
+<meta property="og:title" content="Your new engineers can work like seasoned ones">
+<meta property="og:description" content="CapExMentor puts the knowledge and experience of seasoned project managers and engineers, and your company's own project lessons, in front of every engineer and project manager on every capital project.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0a0a0a;
-    --bg-alt: #0f0f0f;
-    --ink: #ededea;
-    --ink-dim: #a8a8a3;
-    --ink-faint: #6f6f6a;
-    --gold: #c8a84b;
-    --rule: #262622;
-  }
-
-  * { box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-    font-size: 17px;
-    line-height: 1.75;
-    -webkit-font-smoothing: antialiased;
-    text-align: left;
-  }
-
-  .logo {
-    font-family: 'Oswald', 'Arial Narrow', sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .logo .capex { color: var(--ink); }
-  .logo .mentor { color: var(--gold); }
-
-  .label {
-    font-family: 'Oswald', sans-serif;
-    font-weight: 500;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--gold);
-    font-size: 0.78rem;
-    margin-bottom: 1.4rem;
-    display: block;
-  }
-
-  h1, h2 {
-    font-family: 'Oswald', 'Arial Narrow', sans-serif;
-    font-weight: 600;
-    line-height: 1.22;
-    margin: 0 0 1.4rem 0;
-    letter-spacing: 0.01em;
-  }
-
-  .wrapper {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 0 64px;
-  }
-
-  .section {
-    padding: 6rem 0;
-    border-top: 1px solid var(--rule);
-  }
-
-  .section:first-of-type { border-top: none; }
-
-  p { color: var(--ink-dim); margin: 0 0 1.2rem 0; }
-  p:last-child { margin-bottom: 0; }
-  p.tight { margin-bottom: 0.25rem; }
-
-  /* HERO */
-  .hero {
-    position: relative;
-    min-height: 92vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 6rem 0 5rem;
-    border-top: none;
-  }
-  .hero .logo { font-size: clamp(1.6rem, 4vw, 2.3rem); }
-  .hero .tagline {
-    font-family: 'Source Serif 4', serif;
-    font-style: italic;
-    color: var(--ink-faint);
-    margin-top: 0.9rem;
-    font-size: 1.05rem;
-  }
-  .hero h1 {
-    margin-top: 3rem;
-    font-size: clamp(2rem, 5vw, 3.1rem);
-    color: var(--ink);
-  }
-  .hero .subhead {
-    font-size: 1.2rem;
-    max-width: 52ch;
-    color: var(--ink-dim);
-    margin-top: 1rem;
-  }
-  .rule-gold {
-    width: 64px;
-    height: 2px;
-    background: var(--gold);
-    margin: 2.4rem 0 0 0;
-  }
-
-  .scroll-cue {
-    position: absolute;
-    left: 50%;
-    bottom: 2.2rem;
-    transform: translateX(-50%);
-    color: var(--gold);
-    opacity: 0.65;
-    line-height: 1;
-    animation: scroll-bounce 2.4s ease-in-out infinite;
-    transition: opacity 0.4s ease;
-    pointer-events: none;
-  }
-  .scroll-cue svg { display: block; }
-  .scroll-cue.is-hidden { opacity: 0; }
-
-  @keyframes scroll-bounce {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(8px); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .scroll-cue { animation: none; }
-  }
-
-  /* HOW IT WORKS */
-  .steps { margin-top: 2rem; }
-  .step {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.6rem;
-    padding: 2rem 0;
-    border-top: 1px solid var(--rule);
-  }
-  .step:first-child { border-top: 1px solid var(--rule); }
-  .step-num {
-    font-family: 'Oswald', sans-serif;
-    font-weight: 700;
-    color: var(--gold);
-    font-size: 1.6rem;
-    line-height: 1;
-  }
-  .step-body h3 {
-    font-family: 'Oswald', sans-serif;
-    font-weight: 600;
-    font-size: 1.15rem;
-    color: var(--ink);
-    margin: 0 0 0.6rem 0;
-    letter-spacing: 0.01em;
-  }
-  .step-body p { margin: 0; }
-
-  /* CONTACT */
-  .contact h1 { max-width: 20ch; }
-  .mailto {
-    display: inline-block;
-    margin-top: 2.2rem;
-    font-family: 'Oswald', sans-serif;
-    font-weight: 600;
-    color: var(--bg);
-    background: var(--gold);
-    padding: 0.95rem 2rem;
-    text-decoration: none;
-    letter-spacing: 0.02em;
-    font-size: 1rem;
-    transition: opacity 0.15s ease;
-  }
-  .mailto:hover { opacity: 0.85; }
-
-  /* FOOTER */
-  footer {
-    padding: 4rem 0 5rem;
-    border-top: 1px solid var(--rule);
-  }
-  footer .logo { font-size: 1.15rem; }
-  footer .tagline {
-    font-family: 'Source Serif 4', serif;
-    font-style: italic;
-    color: var(--ink-faint);
-    margin-top: 0.6rem;
-    font-size: 0.95rem;
-  }
-  footer .url {
-    margin-top: 1.6rem;
-    font-family: 'Oswald', sans-serif;
-    color: var(--ink-faint);
-    font-size: 0.85rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  @media (max-width: 640px) {
-    body { font-size: 16px; }
-    .wrapper { padding: 0 1.4rem; }
-    .section, footer { padding: 4rem 0; }
-    .hero { padding: 4.5rem 0 3.5rem; min-height: 80vh; }
-  }
+html{scroll-behavior:smooth}
+#start{scroll-margin-top:70px}
+@media (max-width:700px){h1{font-size:38px !important}h2{font-size:30px !important}}
+body{margin:0;background:#0a0a0a}
+a{color:#c8a84b}a:hover{color:#e0c56a}
 </style>
+<style>html{scroll-behavior:smooth} @media (max-width: 700px){h1{font-size:38px !important} h2{font-size:30px !important}}</style>
 </head>
 <body>
+<div style="background: #0a0a0a; color: #f2f0ea; font-family: Inter, sans-serif; font-size: 17px; line-height: 1.6">
 
-<div class="wrapper">
-
-<section class="hero">
-  <div class="logo"><span class="capex">CAPEX</span><span class="mentor">MENTOR</span></div>
-  <div class="tagline">The knowledge wasn't taught. It was earned.</div>
-  <h1>Your best project managers will retire. What they know will leave with them.</h1>
-  <div class="rule-gold"></div>
-  <p class="subhead">CapExMentor captures that knowledge before it walks out the door — and makes it available to the engineers who need it most.</p>
-  <div class="scroll-cue" id="scrollCue" aria-hidden="true">
-    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="6 9 12 15 18 9"></polyline>
-    </svg>
-  </div>
-</section>
-
-<section class="section">
-  <span class="label">Who Built This</span>
-  <h2>This wasn't built in a boardroom.</h2>
-  <p>Bret Mundt has spent 37 years in industrial capital projects — as a contractor, a consulting engineering construction manager, and a direct manufacturing employee. He has worked across 140+ facilities in food processing, chemical, agricultural, petroleum, and consumer goods manufacturing.</p>
-  <p>He has sat in the seat your project managers sit in. He knows what they know, how they think, and what it costs when they leave without passing it on. CapExMentor exists because he watched that knowledge walk out the door too many times — and decided to build the system that stops it.</p>
-</section>
-
-<section class="section">
-  <span class="label">The Problem</span>
-  <h2>Decades of judgment. No system to preserve it.</h2>
-  <p>Your most experienced capital project managers carry knowledge that cannot be found in any manual, any training program, or any engineering curriculum.</p>
-  <p class="tight">They know which vendors cut corners.</p>
-  <p class="tight">They know which assumptions kill schedules.</p>
-  <p>They know how to read a contractor before the first bolt is turned.</p>
-  <p>That knowledge took thirty years to build. When they retire, it disappears in a day. HR-led exit interviews don't capture it. Lunch-and-learns don't capture it. Nobody captures it — because until now, there was no system built to do it.</p>
-</section>
-
-<section class="section">
-  <span class="label">The Solution</span>
-  <h2>A structured engagement. A permanent record. A platform that delivers it when it matters.</h2>
-  <p>CapExMentor works directly with your retiring project managers in a structured knowledge capture engagement. Not a survey. Not a debrief. A deep, methodical process that draws out the judgment, the patterns, and the hard-won lessons that define how they think.</p>
-  <p>That knowledge is preserved and made available to your engineering team through an AI-driven platform — searchable, contextual, and specific to your facilities and your history. Your company retains full access to what your people knew. It doesn't leave when they do.</p>
-</section>
-
-<section class="section">
-  <span class="label">How It Works</span>
-  <h2>Three steps. No ambiguity.</h2>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">01</div>
-      <div class="step-body">
-        <h3>Engagement</h3>
-        <p>A structured series of sessions with your retiring project manager. Conducted on-site. Focused on the decisions, the judgment calls, and the lessons that only come from doing the work.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">02</div>
-      <div class="step-body">
-        <h3>Capture</h3>
-        <p>Everything is documented, organized, and preserved — not as a generic knowledge base, but as a record specific to your projects, your facilities, and your people.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">03</div>
-      <div class="step-body">
-        <h3>Platform</h3>
-        <p>Your engineering team accesses the captured knowledge through the CapExMentor platform. The right answer, in context, when they need it — not a search through filing cabinets or a call to someone who already left.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <span class="label">The Other Side of This</span>
-  <h2>Your retiring project managers deserve more than a cake and a handshake.</h2>
-  <p>The men and women who carried your capital program for thirty years built something real. They made decisions under pressure that protected your budget, your schedule, and your people. Most of them will never be fully recognized for it.</p>
-  <p>CapExMentor gives them something most retiring project managers never get: the fulfillment of knowing that what they built — the knowledge, the judgment, the hard lessons — didn't die with their career. It lives on. It helps the next generation avoid the mistakes they made so others wouldn't have to. That matters to them. More than most people realize.</p>
-</section>
-
-<section class="section contact">
-  <h2>When your best project manager retires — what is your plan?</h2>
-  <p>If you don't have an answer to that question, reach out. This is a direct line — no intake form, no sales team, no follow-up sequence.</p>
-  <a class="mailto" href="mailto:BretJMundt@gmail.com">Contact Bret directly: BretJMundt@gmail.com</a>
-</section>
-
-<footer>
-  <div class="logo"><span class="capex">CAPEX</span><span class="mentor">MENTOR</span></div>
-  <div class="tagline">The knowledge wasn't taught. It was earned.</div>
-  <div class="url">CapExMentor.com</div>
-</footer>
-
+<header style="position: sticky; top: 0; z-index: 5; background: rgba(10,10,10,0.94); border-bottom: 1px solid #222">
+<div style="max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.5px"><span style="color: #ffffff">CAPEX</span><span style="color: #c8a84b">MENTOR</span></div>
+<a href="#start" style="background: #c8a84b; color: #0a0a0a; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 8px">See the free demo</a>
 </div>
+</header>
 
-<script>
-  (function () {
-    var cue = document.getElementById('scrollCue');
-    if (!cue) return;
-    window.addEventListener('scroll', function () {
-      if (window.scrollY > 40) {
-        cue.classList.add('is-hidden');
-      } else {
-        cue.classList.remove('is-hidden');
-      }
-    }, { passive: true });
-  })();
-</script>
+<section style="max-width: 1180px; margin: 0 auto; padding: 96px 24px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 56px; line-height: 1.08; font-weight: 700; color: #ffffff">Your new engineers can work like seasoned ones. On every project, from day one.</h1>
+<p style="margin: 0; font-size: 20px; color: #c9c6bd; max-width: 600px">CapExMentor puts the knowledge and experience of seasoned project managers and engineers, and whatever project lessons your company has kept, in front of every engineer and project manager on every project. So they avoid the mistakes inexperienced people make, before the money is spent.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<a href="#start" style="background: #c8a84b; color: #0a0a0a; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 28px; border-radius: 8px">See the free demo</a>
+</div>
+<p style="margin: 0; font-size: 15px; color: #a3a099">Built for manufacturers. Your own private app. Your lessons never leave it.</p>
+</div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px">
+<div style="width: 100%; max-width: 300px; border: 10px solid #1f1f1f; border-radius: 40px; background: #f6f5f1; color: #1a1a1a; padding: 22px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; font-size: 13px; line-height: 1.4">
+<div style="font-weight: 600; font-size: 15px">Dryer exhaust fan replacement</div>
+<div style="color: #5c5a54">Scope · Detailed design</div>
+<div style="font-weight: 600; font-size: 12px; letter-spacing: 0.6px; color: #7a5f14">READ THESE FIRST</div>
+<div style="background: #ffffff; border: 1px solid #e3e0d8; border-radius: 10px; padding: 10px">Verify the new fan fits the existing foundation before ordering<div style="color: #6b6860; font-size: 11px; margin-top: 4px">Your company · Plant 2</div></div>
+<div style="background: #ffffff; border: 1px solid #e3e0d8; border-radius: 10px; padding: 10px">Confirm the outage window with operations in writing<div style="color: #6b6860; font-size: 11px; margin-top: 4px">Library · 31 years experience</div></div>
+<div style="background: #ffffff; border: 1px solid #e3e0d8; border-radius: 10px; padding: 10px">Check motor starter capacity at the MCC<div style="color: #6b6860; font-size: 11px; margin-top: 4px">Library · 28 years experience</div></div>
+<div style="font-weight: 600; font-size: 12px; letter-spacing: 0.6px; color: #7a5f14">SAFETY FOR THIS PROJECT</div>
+<div style="background: #fff6e6; border: 1px solid #ecd9ac; border-radius: 10px; padding: 10px">Hot work near combustible dust</div>
+</div>
+<div style="font-size: 12px; color: #8a877f">Illustration of the app.</div>
+</div>
+</section>
 
+<section style="background: #111111; border-top: 1px solid #1d1d1d; border-bottom: 1px solid #1d1d1d">
+<div style="max-width: 1180px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 22px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15; color: #ffffff">The project lessons file nobody opens</h2>
+<p style="margin: 0; color: #c9c6bd">Most manufacturers already keep project lessons: close-out reports, project reviews, a spreadsheet on a shared drive. Someone spent real time writing them.</p>
+<p style="margin: 0; color: #c9c6bd">Then they sit there. The list can't be searched in any useful way, the entries are short and vague, and nothing tells an engineer which ones apply to the project in front of them. Reading them is like reading a dictionary in a foreign language.</p>
+<p style="margin: 0; color: #c9c6bd">Meanwhile, new engineers and project managers are handed capital projects with little or no mentoring. They're expected to know what took others years to learn. When the same mistake happens again, the company pays for it again.</p>
+</div>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; color: #ffffff">Your history, put to work</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px">
+<div style="background: #141414; border: 1px solid #262626; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; color: #c8a84b">1</div>
+<h3 style="margin: 0; font-size: 20px; color: #ffffff">Share your project records</h3>
+<p style="margin: 0; color: #c9c6bd; font-size: 16px">Drop your close-out reports and project reviews into a private holding area in your own app. Your engineers don't type anything.</p>
+</div>
+<div style="background: #141414; border: 1px solid #262626; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; color: #c8a84b">2</div>
+<h3 style="margin: 0; font-size: 20px; color: #ffffff">We turn them into cases</h3>
+<p style="margin: 0; color: #c9c6bd; font-size: 16px">Each record becomes a clear case: what happened, what to watch for, and what to do. Every sentence is checked word for word against your original report, names are kept out, and each case is reviewed and approved before anyone sees it.</p>
+</div>
+<div style="background: #141414; border: 1px solid #262626; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; color: #c8a84b">3</div>
+<h3 style="margin: 0; font-size: 20px; color: #ffffff">The right lessons reach the right project</h3>
+<p style="margin: 0; color: #c9c6bd; font-size: 16px">When an engineer starts a project, the lessons from your similar past projects show up on that project, ranked above everything else.</p>
+</div>
+</div>
+<p style="margin: 0; color: #a3a099; font-size: 15px">People still at your company who worked on a project can add what the report left out, in a few minutes. These are capital project lessons, not safety incident reports.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div style="flex: 1 1 320px; background: #1a1a1a; border: 1px dashed #3a3a3a; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; letter-spacing: 0.6px; color: #8a877f">BEFORE: THE ENTRY IN THE FILE</div>
+<div style="font-family: ui-monospace, Menlo, monospace; font-size: 15px; color: #d4d1c8">Fan project. Foundation issues. Communication could have been better.</div>
+</div>
+<div style="flex: 1 1 320px; background: #f6f5f1; color: #1a1a1a; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<div style="font-size: 13px; letter-spacing: 0.6px; color: #7a5f14; font-weight: 600">AFTER: THE CASE THE ENGINEER SEES</div>
+<div style="font-weight: 600; font-size: 17px">Verify the existing foundation before ordering a replacement fan</div>
+<div><b>Do this:</b> get the base dimensions of the new fan and check them against the existing pad and anchor bolts before the purchase order goes out.</div>
+</div>
+</div>
+<p style="margin: 0; color: #8a877f; font-size: 13px">Demonstration example. Not from a real company's records.</p>
+<div style="border-top: 1px solid #262626; padding-top: 40px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; color: #ffffff">No project records? Start anyway.</h3>
+<p style="margin: 0; color: #c9c6bd">Many companies never wrote their lessons down. They left with the people who learned them. CapExMentor works from day one without any records: the library of experienced project managers' and engineers' cases, the guidance on each project, and the leadership view are all there from the start. If you find old close-out reports later, they can be added then.</p>
+</div>
+</section>
+
+<section style="background: #111111; border-top: 1px solid #1d1d1d">
+<div style="max-width: 1180px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; flex-wrap: wrap-reverse">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px">
+<div style="width: 100%; max-width: 300px; border: 10px solid #1f1f1f; border-radius: 40px; background: #f6f5f1; color: #1a1a1a; padding: 22px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; font-size: 13px; line-height: 1.4">
+<div style="font-weight: 600; font-size: 15px">Start a project</div>
+<div style="color: #5c5a54">Paste the scope of work</div>
+<div style="background: #ffffff; border: 1px solid #e3e0d8; border-radius: 10px; padding: 10px; min-height: 90px; color: #5c5a54">Replace exhaust fan EF-3, 40 hp motor, new ductwork to roof stack, tie into existing MCC…</div>
+<div style="color: #5c5a54">How long have you been at this plant?</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="background: #1a1a1a; color: #ffffff; border-radius: 16px; padding: 6px 10px">Less than 6 weeks</span><span style="border: 1px solid #c9c6bd; border-radius: 16px; padding: 6px 10px">Longer</span></div>
+<div style="background: #c8a84b; color: #0a0a0a; text-align: center; border-radius: 10px; padding: 11px; font-weight: 600">Start project</div>
+</div>
+<div style="font-size: 12px; color: #8a877f">Illustration of the app.</div>
+</div>
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15; color: #ffffff">Start from the project, not a search box</h2>
+<p style="margin: 0; font-size: 19px; color: #c9c6bd">New engineers don't know what to search for. So they don't have to.</p>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; color: #c9c6bd"><b style="color: #ffffff">Paste the scope of work.</b> Even a plain equipment list works. A few quick questions about the project fill in the rest.</p>
+<p style="margin: 0; color: #c9c6bd"><b style="color: #ffffff">Read these first.</b> Up to five cases that fit this project, ranked, chosen the way a senior project manager would judge them: by the principle behind a lesson, not just matching equipment.</p>
+<p style="margin: 0; color: #c9c6bd"><b style="color: #ffffff">Do this.</b> Plain action items for each case, so the engineer knows what to check, who to call and what to include.</p>
+<p style="margin: 0; color: #c9c6bd"><b style="color: #ffffff">Safety and Environmental, kept separate.</b> Safety cases sit in their own box and point to your own procedures. CapExMentor never replaces a permit, MOC, PSM requirement or lockout.</p>
+</div>
+<p style="margin: 0; font-size: 15px; color: #a3a099">Every case shows where it came from. Your company's cases are marked as yours.</p>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15; color: #ffffff">See every project, and what the app caught</h2>
+<p style="margin: 0; color: #c9c6bd">Leaders see every active project, grouped by the project manager who owns it, with what's still open on each.</p>
+<p style="margin: 0; color: #c9c6bd">When guidance changes what an engineer does, they note what it caught. Leaders see those notes as they come in, newest first, with a one-tap email to the project manager for the details.</p>
+<p style="margin: 0; color: #c9c6bd">Patterns show where the same problems keep turning up across your projects and plants.</p>
+</div>
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px">
+<div style="width: 100%; max-width: 440px; background: #f6f5f1; color: #1a1a1a; border-radius: 14px; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.4">
+<div style="font-weight: 600; font-size: 16px">All projects</div>
+<div style="font-weight: 600">Project manager A</div>
+<div style="color: #5c5a54; font-size: 13px">3 projects · 6 cases and 1 safety process still open</div>
+<div style="background: #ffffff; border: 1px solid #e3e0d8; border-radius: 8px; padding: 9px">Dryer exhaust fan replacement · Detailed design</div>
+<div style="font-weight: 600; margin-top: 6px">Project manager B</div>
+<div style="color: #5c5a54; font-size: 13px">2 projects · 4 cases still open</div>
+<div style="background: #ffffff; border: 1px solid #e3e0d8; border-radius: 8px; padding: 9px">Tank farm piping tie-in · Scoping</div>
+<div style="border-top: 1px solid #e3e0d8; padding-top: 10px; font-weight: 600">What's been caught</div>
+<div style="background: #ffffff; border: 1px solid #e3e0d8; border-radius: 8px; padding: 9px">"Found the anchor bolt pattern didn't match the new fan."<div style="color: #6b6860; font-size: 12px; margin-top: 4px">Project manager A · Email</div></div>
+</div>
+<div style="font-size: 12px; color: #8a877f">Illustration of the app.</div>
+</div>
+</section>
+
+<section style="background: #111111; border-top: 1px solid #1d1d1d">
+<div style="max-width: 1180px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; color: #ffffff">Experience your company never had in house</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 360px; background: #141414; border: 1px solid #262626; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px; color: #c8a84b">The library</h3>
+<p style="margin: 0; color: #c9c6bd; font-size: 16px">Experienced project managers and engineers, each with 20 or more years in industrial and construction projects, tell the stories of the problems they ran into and how they got around them. Each story becomes a case, reviewed and approved before it's used, and it shows up in your app beside your own lessons.</p>
+<p style="margin: 0; color: #c9c6bd; font-size: 16px">The library starts with food and beverage, chemical and petrochemical, and draws on other industries too. An idea that's routine in one industry is often the one that changes another.</p>
+</div>
+<div style="flex: 1 1 360px; background: #141414; border: 1px solid #262626; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px; color: #c8a84b">Fresh eyes</h3>
+<p style="margin: 0; color: #c9c6bd; font-size: 16px">Someone new to a plant can see what needs fixing for about the first four to six weeks. After that, "this is how we've always done it" sets in.</p>
+<p style="margin: 0; color: #c9c6bd; font-size: 16px">CapExMentor asks how long the engineer has been at the plant. While their eyes are fresh, it shows cases about using the project to find and fix the plant's problems, matched to the kind of plant.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px; align-items: flex-start">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; color: #ffffff">Your lessons never leave your app</h2>
+<p style="margin: 0; color: #c9c6bd; max-width: 640px">This was the first question we were asked, so CapExMentor was built around the answer.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+<div style="border: 1px solid #3a3a3a; border-radius: 12px; padding: 18px 22px; min-width: 200px; max-width: 100%; box-sizing: border-box"><div style="color: #ffffff; font-weight: 600">CapExMentor library</div><div style="color: #a3a099; font-size: 14px">Experienced PMs' cases</div></div>
+<div style="color: #c8a84b; font-size: 28px; font-weight: 700" aria-hidden="true">→</div>
+<div style="border: 2px solid #c8a84b; border-radius: 12px; padding: 18px 22px; min-width: 240px; max-width: 100%; box-sizing: border-box"><div style="color: #ffffff; font-weight: 600">Your company's app</div><div style="color: #a3a099; font-size: 14px">Your own database. Your lessons stay here.</div></div>
+<div style="color: #a3a099; font-size: 14px; max-width: 180px">Nothing flows back out, to the library or to any other company.</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px 32px; width: 100%">
+<p style="margin: 0; color: #c9c6bd; font-size: 16px"><b style="color: #ffffff">Your own app and your own database.</b> Separate from every other company, with its own web address.</p>
+<p style="margin: 0; color: #c9c6bd; font-size: 16px"><b style="color: #ffffff">One way only.</b> Library stories flow into your app. Your project lessons never flow out.</p>
+<p style="margin: 0; color: #c9c6bd; font-size: 16px"><b style="color: #ffffff">Your own Microsoft sign-in.</b> Roles for engineers, leaders and administrators, and a record of who did what.</p>
+<p style="margin: 0; color: #c9c6bd; font-size: 16px"><b style="color: #ffffff">No training on your data.</b> The AI services CapExMentor uses don't train their models on your information.</p>
+<p style="margin: 0; color: #c9c6bd; font-size: 16px"><b style="color: #ffffff">Support access you control.</b> CapExMentor works in your app only under a support grant you can see and end.</p>
+</div>
+<p style="margin: 0; color: #a3a099; font-size: 15px">We'll send your IT team our plain-English security document. It lists only what's true today, including what we don't have yet.</p>
+</section>
+
+<section style="background: #111111; border-top: 1px solid #1d1d1d">
+<div style="max-width: 1180px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 1.15; color: #ffffff">Built by a project manager, not a software company</h2>
+<p style="margin: 0; color: #c9c6bd">I'm Bret Mundt. I've spent 37 years on capital projects in more than 140 facilities: food processing, chemical, agricultural, petroleum and consumer goods manufacturing. I've worked as a contractor, a consulting engineering construction manager and an owner's project manager.</p>
+<p style="margin: 0; color: #c9c6bd">The most valuable thing I learned isn't written in any specification. It's knowing where a project is going to go wrong before it does. I built CapExMentor so the engineers coming up behind us don't have to learn it the hard way, and so the companies they work for stop paying for the same lesson twice.</p>
+</div>
+</div>
+</section>
+
+<section id="start" style="max-width: 1180px; margin: 0 auto; padding: 96px 24px 72px; display: flex; flex-direction: column; gap: 36px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; color: #ffffff">See it on your own terms</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 340px; background: #16140d; border: 2px solid #c8a84b; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-size: 24px; color: #ffffff">Free demo</h3>
+<p style="margin: 0; color: #c9c6bd; font-size: 16px; flex-grow: 1">A short, self-paced video series. Watch one piece at a time, whenever you have a few minutes.</p>
+<a href="mailto:bret@capexmentor.com?subject=Free%20demo" style="background: #c8a84b; color: #0a0a0a; text-decoration: none; font-weight: 600; padding: 14px 22px; border-radius: 8px; text-align: center">See the free demo</a>
+</div>
+<div style="flex: 1 1 340px; background: #141414; border: 1px solid #262626; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-size: 24px; color: #ffffff">90-day pilot</h3>
+<p style="margin: 0; color: #c9c6bd; font-size: 16px; flex-grow: 1">Put CapExMentor in the hands of at least five of your engineers or project managers, ideally at different plants, with leadership watching what it catches. No project records needed to start. If you have them, loading them is quoted separately, once we see what you have.</p>
+<a href="mailto:bret@capexmentor.com?subject=90-day%20pilot" style="border: 1px solid #c8a84b; color: #c8a84b; text-decoration: none; font-weight: 600; padding: 13px 22px; border-radius: 8px; text-align: center">Ask about a pilot</a>
+</div>
+</div>
+<p style="margin: 0; color: #c9c6bd">Prefer email? Write to <a href="mailto:bret@capexmentor.com">bret@capexmentor.com</a>. You'll hear back from me, not a sales team.</p>
+</section>
+
+<footer style="border-top: 1px solid #1d1d1d; padding: 28px 24px; color: #8a877f; font-size: 14px"><div style="max-width: 1180px; margin: 0 auto">CapExMentor · capexmentor.com · © 2026</div></footer>
+</div>
 </body>
 </html>
